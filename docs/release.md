@@ -76,11 +76,10 @@ log.
    Argo post-deploy hook, so the live URL smoke test below is a required
    operator verification after the workflow succeeds.
 
-The authoritative cluster definitions are
-`k8s/iad-ci/argo-events/github-eventsource.yml`,
-`k8s/iad-ci/argo-events/website-build-sensor.yml`, and
-`k8s/iad-ci/argo-workflows/website-build-workflowtemplate.yml` in
-`declarative-config`.
+iad-ci, where the definitions above ran (`k8s/iad-ci/argo-events/github-eventsource.yml`,
+`website-build-sensor.yml`, `k8s/iad-ci/argo-workflows/website-build-workflowtemplate.yml`), is
+retired. The destination is the shared `website-build` WorkflowTemplate on ardenone-cluster's Argo Workflows `ci` lane (`declarative-config/k8s/ardenone-cluster/ci/website-build-workflowtemplate.yml`, per-site settings in `ci/website-sites-configmap.yml`, trigger `website-push` in `argo-events/ci-generic-sensor.yml`; Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`). Move-list row 21 (`declarative-config/docs/spot-exit/ci-move-list.md`) is still **NEEDS-PORT**: the route is installed but not live until a fresh Cloudflare Pages token is issued (`declarat-d26d13e7`), tracked by `declarat-33d4f455`. iad-ci is retired (hard stop 2026-12-08 17:00 CT). Watch runs read-only with
+`kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`.
 
 ## Required response headers
 
